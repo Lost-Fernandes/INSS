@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INSS Simulado Completo - MODO CURSO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="gov-header">
+        <div class="container nav-header">
+            <h1>Simulador INSS Completo</h1>
+            <p>Análise de Elegibilidade e Fundamentação Previdenciária na prática.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="triagem" class="card">
+            <h2 class="card-title">1. Dados Essenciais do Cidadão (Triagem)</h2>
+            
+            <div class="input-group">
+                <label for="idade">Idade do Cidadão (anos):</label>
+                <input type="number" id="idade" value="00" min="16" class="form-control">
+            </div>
+
+            <div class="input-group">
+                <label for="tempoContribuicao">Tempo de Contribuição (anos, se houver):</label>
+                <input type="number" id="tempoContribuicao" value="00" min="0" class="form-control">
+            </div>
+
+            <div class="input-group">
+                <label for="categoriaSegurado">Categoria de Segurado:</label>
+                <select id="categoriaSegurado" class="form-control">
+                    <option value="urbano">Empregado / Contribuinte Individual (Urbano)</option>
+                    <option value="rural">Segurado Especial (Agricultor Familiar, Pescador)</option>
+                    <option value="mei">MEI / Facultativo</option>
+                    <option value="domestico">Empregado Doméstico</option>
+                    <option value="naoContribui">Não Contribui / Baixa Renda (Pode buscar BPC)</option>
+                </select>
+            </div>
+            
+            <div class="input-group">
+                <label for="condicaoSaude">Condição de Saúde e Renda:</label>
+                <select id="condicaoSaude" class="form-control">
+                    <option value="saudavel" selected>Saudável / Trabalho Normal</option>
+                    <option value="deficiencia">Pessoa com Deficiência (PcD)</option>
+                    <option value="doencaTemporaria">Incapacidade Temporária (Doença ou Acidente)</option>
+                    <option value="invalidez">Incapacidade Permanente (Aposentadoria por Invalidez)</option>
+                    <option value="rendaBaixa">Idade Avançada / Renda Familiar Baixa (BPC)</option>
+                </select>
+            </div>
+            
+            <div class="input-group">
+                <label for="rendaFamiliarPerCapita">Renda Familiar Per Capita (R$):</label>
+                <input type="number" id="rendaFamiliarPerCapita" value="0000" min="0" class="form-control">
+                <small class="form-text">Usado para análise de benefícios assistenciais (BPC).</small>
+            </div>
+
+            <button onclick="avancarParaEscolha()" class="btn btn-primary">Próxima Etapa: Escolher Benefício</button>
+        </section>
+
+        <section id="escolhaBeneficio" class="card" style="display:none;">
+            <h2 class="card-title">2. Escolha o Benefício Adequado (Guia INSS)</h2>
+            <p class="card-subtitle">Com base nos dados, qual benefício você solicitaria? (Escolha apenas um para simular)</p>
+
+            <div class="grid-botoes">
+                <button data-beneficio="aposentadoriaIdade" class="btn btn-secondary">Aposentadoria por Idade (Urbana/Rural)</button>
+                <button data-beneficio="aposentadoriaTempo" class="btn btn-secondary">Aposentadoria por Tempo de Contribuição (Regras Transição)</button>
+                <button data-beneficio="aposentadoriaEspecial" class="btn btn-secondary">Aposentadoria Especial (Agentes Nocivos)</button>
+                <button data-beneficio="aposentadoriaPcd" class="btn btn-secondary">Aposentadoria da Pessoa com Deficiência (PcD)</button>
+                
+                <button data-beneficio="auxilioDoenca" class="btn btn-secondary">Auxílio por Incapacidade Temporária (Antigo Auxílio-Doença)</button>
+                <button data-beneficio="aposentadoriaInvalidez" class="btn btn-secondary">Aposentadoria por Incapacidade Permanente (Antiga Invalidez)</button>
+                <button data-beneficio="auxilioAcidente" class="btn btn-secondary">Auxílio-Acidente (Natureza Indeniz. por Sequelas)</button>
+                
+                <button data-beneficio="bpcLoas" class="btn btn-secondary">Benefício de Prestação Continuada (BPC/LOAS)</button>
+                <button data-beneficio="salarioMaternidade" class="btn btn-secondary">Salário-Maternidade</button>
+                <button data-beneficio="pensaoMorte" class="btn btn-secondary">Pensão por Morte</button>
+                <button data-beneficio="auxilioReclusao" class="btn btn-secondary">Auxílio-Reclusão</button>
+            </div>
+        </section>
+        
+        <section id="resultado" class="card" style="display:none;">
+            <h2 class="card-title">3. Resultado da Simulação e Fundamentação Legal</h2>
+            <div id="resultadoStatus" class="status-box"></div>
+            <div id="fundamentacao" class="fundamentacao-box"></div>
+            <button onclick="reiniciarSimulacao()" class="btn btn-secondary">Nova Simulação</button>
+        </section>
+        
+    </main>
+
+    <footer class="gov-footer">
+        <p>Simulação Previdenciária Interativa - Desenvolvido por @pascoal_f</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

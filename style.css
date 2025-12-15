@@ -1,0 +1,207 @@
+/* Paleta de Cores Institucionais */
+:root {
+    --primary-blue: #0076c0; /* Azul principal (similar ao Gov/INSS) */
+    --secondary-blue: #005691; /* Azul mais escuro para hover */
+    --light-gray: #f4f4f4;    /* Fundo claro */
+    --medium-gray: #ddd;      /* Bordas e separadores */
+    --dark-text: #333;        /* Texto principal */
+    --success-green: #28a745; /* Status de sucesso */
+    --danger-red: #dc3545;    /* Status de negação/erro */
+}
+
+/* Base e Tipografia */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light-gray);
+    color: var(--dark-text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 960px; /* Limite para não esticar demais em telas grandes */
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+h1, h2 {
+    font-weight: 600;
+    color: var(--dark-text);
+}
+
+/* Cabeçalho - Estilo INSS/Gov */
+.gov-header {
+    background-color: var(--primary-blue);
+    color: white;
+    padding: 15px 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.nav-header h1 {
+    margin-bottom: 5px;
+    color: white;
+    font-size: 1.8em;
+}
+
+.nav-header p {
+    margin: 0;
+    font-size: 0.9em;
+    opacity: 0.9;
+}
+
+/* Estilo do Card (Seções Principais) */
+.card {
+    background-color: white;
+    border-radius: 8px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); /* Sombra mais destacada */
+    border-left: 5px solid var(--primary-blue); /* Linha azul de destaque */
+}
+
+.card-title {
+    color: var(--primary-blue);
+    border-bottom: 2px solid var(--medium-gray);
+    padding-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.card-subtitle {
+    font-style: italic;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+/* Formulário e Inputs */
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    font-size: 0.95em;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Garante que padding e border não aumentem a largura total */
+    transition: border-color 0.3s;
+}
+
+.form-control:focus {
+    border-color: var(--primary-blue);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 118, 192, 0.2);
+}
+
+/* Botões */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    text-align: center;
+    transition: background-color 0.3s, transform 0.1s;
+    margin-top: 10px; /* Espaço para botões */
+    display: inline-block;
+}
+
+/* Botão Principal (Avançar) */
+.btn-primary {
+    background-color: var(--primary-blue);
+    color: white;
+    font-size: 1.05em;
+    display: block; /* Ocupa a largura total da seção */
+    width: 100%;
+    margin-top: 25px;
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-blue);
+}
+
+/* Botões Secundários (Escolha de Benefícios) */
+.btn-secondary {
+    background-color: var(--light-gray);
+    color: var(--primary-blue);
+    border: 1px solid var(--primary-blue);
+    width: 100%;
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-blue);
+    color: white;
+}
+
+.grid-botoes {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 colunas */
+    gap: 15px; /* Espaço entre os botões */
+    margin-top: 20px;
+}
+
+/* Resultado */
+.status-box {
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    text-align: center;
+    font-size: 1.1em;
+}
+
+.status-box.aprovado {
+    background-color: #e6f7ee; /* Verde claro */
+    color: var(--success-green);
+    border: 1px solid var(--success-green);
+}
+
+.status-box.negado {
+    background-color: #fcebeb; /* Vermelho claro */
+    color: var(--danger-red);
+    border: 1px solid var(--danger-red);
+}
+
+.fundamentacao-box {
+    background-color: var(--light-gray);
+    border-radius: 6px;
+    padding: 20px;
+    white-space: pre-wrap; /* Mantém a formatação do texto (se for inserido com quebras de linha) */
+    font-size: 0.9em;
+    border: 1px dashed var(--medium-gray);
+    margin-bottom: 20px;
+}
+
+/* Rodapé */
+.gov-footer {
+    background-color: var(--dark-text); /* Rodapé escuro */
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 0.8em;
+    margin-top: 30px;
+}
+
+/* Responsividade (Ajuste para telas menores) */
+@media (max-width: 600px) {
+    .card {
+        padding: 20px;
+    }
+
+    .grid-botoes {
+        grid-template-columns: 1fr; /* 1 coluna em telas pequenas */
+    }
+
+    .btn-secondary {
+        margin-bottom: 5px;
+    }
+}
